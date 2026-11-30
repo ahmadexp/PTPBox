@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic local PTPBox web health check
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

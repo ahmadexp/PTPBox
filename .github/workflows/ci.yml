@@ -47,7 +47,13 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_*.py'
 
       - name: Validate shell
-        run: bash -n scripts/install-host.sh scripts/uninstall-host.sh
+        run: |
+          bash -n scripts/install-host.sh
+          bash -n scripts/install-web-watchdog.sh
+          bash -n scripts/uninstall-host.sh
+
+      - name: Validate watchdog units
+        run: systemd-analyze verify agent/ptpbox-web-watchdog.service agent/ptpbox-web-watchdog.timer
 
       - name: Validate topology JSON
         run: python3 -m json.tool agent/topology.json >/dev/null

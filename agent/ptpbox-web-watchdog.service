@@ -1,0 +1,16 @@
+[Unit]
+Description=Check and recover the local PTPBox web agent
+ConditionPathExists=!/run/ptpbox-web-watchdog.pause
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/ptpbox-web/agent/ptpbox_web_watchdog.py
+TimeoutStartSec=16s
+RuntimeDirectory=ptpbox-web-watchdog
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_UNIX

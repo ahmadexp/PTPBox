@@ -318,6 +318,26 @@ preserves topology data, logs, captures, and the source checkout.
 
 ## Troubleshooting
 
+### Optional web service watchdog
+
+Enable it on an installed host with `sudo bash scripts/install-web-watchdog.sh`,
+or set `PTPBOX_ENABLE_WEB_WATCHDOG=1` for the normal installer. The systemd timer
+checks the local dashboard, `/healthz`, and `/api/status` roughly every 30 seconds.
+After three consecutive failures it requests one restart of the active
+`ptpbox-agent.service`. A successful probe is required before another recovery
+episode and recovery requests are at least 15 minutes apart. A missing static
+bundle or an authentication challenge does not by itself trigger a restart.
+
+The watchdog has no remote controls. It never reboots the host or restarts the
+PHC collector, timing cascade, or SSH. It cannot repair storage errors or an
+external network outage. Use the journal to check the recorded failure and
+restart decision: `journalctl -u ptpbox-web-watchdog.service -b`.
+
+Pause watchdog recovery during controlled timing runs or maintenance with
+`sudo touch /run/ptpbox-web-watchdog.pause`. Resume it with
+`sudo rm /run/ptpbox-web-watchdog.pause`. To disable it persistently, use
+`sudo systemctl disable --now ptpbox-web-watchdog.timer`.
+
 ### UI shows hardware-model mode
 
 - Open `/api/status` and check that the agent is reachable.
