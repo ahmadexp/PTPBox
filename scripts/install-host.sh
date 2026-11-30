@@ -137,6 +137,7 @@ visudo -cf /etc/sudoers.d/ptpbox-web >/dev/null
 
 # Replace the temporary unprivileged preview only after every install step above
 # has succeeded, keeping downtime to the systemd handoff itself.
+bash "$SOURCE_DIR/scripts/install-web-watchdog.sh" --install-only
 if runuser -u "$PTPBOX_USER_NAME" -- tmux has-session -t PTPBoxWeb 2>/dev/null; then
   runuser -u "$PTPBOX_USER_NAME" -- tmux kill-session -t PTPBoxWeb
 fi
@@ -158,6 +159,9 @@ else
 fi
 systemctl restart ptpbox-phc-collector.service
 systemctl restart ptpbox-agent.service
+if [[ ${PTPBOX_ENABLE_WEB_WATCHDOG:-0} == "1" ]]; then
+  systemctl enable --now ptpbox-web-watchdog.timer
+fi
 
 echo "PTPBox is available at http://$(hostname -I | awk '{print $1}'):8090"
 echo "Operator: $PTPBOX_USER_NAME"
