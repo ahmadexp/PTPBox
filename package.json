@@ -37,7 +37,7 @@
     "typescript": "5.9.3",
     "vinext": "1.4.7",
     "vite": "8.1.5",
-    "wrangler": "4.113.0"
+    "wrangler": "4.169.0"
   },
   "type": "module",
   "description": "Precision Time Protocol cascade observability and control room",
